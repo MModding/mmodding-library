@@ -14,7 +14,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.CollisionGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractBedBlock;
-import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -40,12 +39,12 @@ public class AbstractBedBlockMixin {
 
 	@ModifyExpressionValue(method = "getStateForPlacement", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/context/BlockPlaceContext;getHorizontalDirection()Lnet/minecraft/core/Direction;"))
 	private Direction invertIfSimple(Direction original, BlockPlaceContext context) {
-		return ((BedBlock) (Object) this) instanceof SimpleBedBlock ? original.getOpposite() : original;
+		return ((AbstractBedBlock) (Object) this) instanceof SimpleBedBlock ? original.getOpposite() : original;
 	}
 
 	@WrapOperation(method = "getStateForPlacement", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/BlockPos;relative(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos;"))
 	private BlockPos invertIfSimple(BlockPos instance, Direction direction, Operation<BlockPos> original) {
-		return ((BedBlock) (Object) this) instanceof SimpleBedBlock ? original.call(instance, direction.getOpposite()) : original.call(instance, direction);
+		return ((AbstractBedBlock) (Object) this) instanceof SimpleBedBlock ? original.call(instance, direction.getOpposite()) : original.call(instance, direction);
 	}
 
 	@ModifyExpressionValue(method = "playerWillDestroy", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/AbstractBedBlock;getNeighbourDirection(Lnet/minecraft/world/level/block/state/properties/BedPart;Lnet/minecraft/core/Direction;)Lnet/minecraft/core/Direction;"))
