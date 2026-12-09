@@ -2,18 +2,18 @@
 # The latest versions are available at https://lambdaurora.dev/tools/import_quilt.html
 # For Convention Plugins
 fabric_loom = "1.19-SNAPSHOT"
-mmodding_gradle = "0.1.7-beta"
+mmodding_gradle = "0.1.8-beta"
 
 java = "25"
-minecraft = "26.4-pre-1"
+minecraft = "26.4"
 fabric_loader = "0.20.1"
 
 yumi_commons = "2.0.0"
 
-fabric_api = "0.167.1+26.4"
+fabric_api = "0.169.3+26.4"
 
 # Mod Integrations
-trinkets_updated = "4.1.0-beta.3+26.2"
+trinkets_updated = "4.3.1+26.4"
 reborn_energy = "5.0.0"
 
 [libraries]
