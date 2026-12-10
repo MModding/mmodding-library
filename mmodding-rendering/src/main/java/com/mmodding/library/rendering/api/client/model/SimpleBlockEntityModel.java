@@ -1,4 +1,4 @@
-package com.mmodding.library.resource.api.client.model;
+package com.mmodding.library.rendering.api.client.model;
 
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayerLocation;

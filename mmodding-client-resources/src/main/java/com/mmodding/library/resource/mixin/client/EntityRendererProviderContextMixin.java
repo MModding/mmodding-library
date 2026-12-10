@@ -1,6 +1,6 @@
 package com.mmodding.library.resource.mixin.client;
 
-import com.mmodding.library.resource.api.client.model.SimpleEntityModel;
+import com.mmodding.library.rendering.api.client.model.SimpleEntityModel;
 import com.mmodding.library.resource.api.client.renderer.EntityRendererProviderContextExtensions;
 import com.mmodding.library.resource.impl.client.model.data.EntityModelReloader;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

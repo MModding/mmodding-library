@@ -1,8 +1,8 @@
 package com.mmodding.library.resource.impl.client.model.data;
 
 import com.mmodding.library.core.api.serialization.MModdingCodecs;
+import com.mmodding.library.rendering.api.client.model.SimpleEntityModel;
 import com.mmodding.library.resource.api.client.model.data.DataDrivenModelEvents;
-import com.mmodding.library.resource.api.client.model.SimpleEntityModel;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;

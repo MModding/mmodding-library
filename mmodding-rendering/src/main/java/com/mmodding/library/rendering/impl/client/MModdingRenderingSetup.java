@@ -14,7 +14,7 @@ import java.util.List;
 
 public class MModdingRenderingSetup implements ClientModInitializer {
 
-	private static final Identifier SPECIAL_BLOCKS_RENDER_DISPATCHER = MModdingLibrary.createId("special_blocks_render_dispatcher");
+	public static final Identifier SPECIAL_BLOCKS_RENDER_DISPATCHER = MModdingLibrary.createId("special_blocks_render_dispatcher");
 
 	public static final RenderStateDataKey<List<SpecialBlockRenderState>> SPECIAL_BLOCK_RENDER_STATES = RenderStateDataKey.create();
 

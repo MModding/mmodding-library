@@ -1,7 +1,7 @@
 package com.mmodding.library.resource.impl.client.model.data;
 
+import com.mmodding.library.rendering.api.client.model.SimpleBlockEntityModel;
 import com.mmodding.library.resource.api.client.model.data.DataDrivenModelEvents;
-import com.mmodding.library.resource.api.client.model.SimpleBlockEntityModel;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.resources.Identifier;
 

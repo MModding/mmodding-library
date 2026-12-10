@@ -1,7 +1,7 @@
 package com.mmodding.library.resource.api.client.cosmetic.renderer;
 
+import com.mmodding.library.rendering.api.client.model.SimpleEntityModel;
 import com.mmodding.library.resource.api.client.cosmetic.Cosmetic;
-import com.mmodding.library.resource.api.client.model.SimpleEntityModel;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
