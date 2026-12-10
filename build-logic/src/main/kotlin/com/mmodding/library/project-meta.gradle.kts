@@ -37,6 +37,8 @@ repositories {
 dependencies {
     minecraft(catalogedLibrary("minecraft"))
     implementation(catalogedLibrary("fabric_loader"))
+
+    implementation(catalogedLibrary("fabric_api"))
 }
 
 tasks.named<ProcessResources>("processResources") {
