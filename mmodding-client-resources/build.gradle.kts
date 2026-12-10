@@ -18,6 +18,7 @@ mmodding {
 	modules {
 		implementation("mmodding-core")
 		implementation("mmodding-java")
+        implementation("mmodding-rendering")
 	}
 	configureTestmod {
 		withEntrypoints {
