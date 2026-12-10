@@ -2,7 +2,8 @@ package com.mmodding.library.portal.api.client;
 
 import com.mmodding.library.core.api.MModdingLibrary;
 import com.mmodding.library.java.api.color.Color;
-import dev.yumi.commons.event.Event;
+import net.fabricmc.fabric.api.event.Event;
+import net.fabricmc.fabric.api.event.EventFactory;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -21,28 +22,12 @@ public class ClientPortalEvents {
 	/**
 	 * @see EnteringSound
 	 */
-	public static final Event<Identifier, EnteringSound> ENTERING_SOUND = MModdingLibrary.getEventManager().create(EnteringSound.class, listeners -> (level, player, portal, defaultPitch, defaultVolume) -> {
-		for (EnteringSound listener : listeners) {
-			EnteringSound.ModulatedSound modulatedSound = listener.changeSound(level, player, portal, defaultPitch, defaultVolume);
-			if (modulatedSound != null) {
-				return modulatedSound;
-			}
-		}
-		return null;
-	});
+	public static final Event<EnteringSound> ENTERING_SOUND = EventFactory.create(EnteringSound.class, EventFactory.Behavior.FIRST_NON_NULL);
 
 	/**
 	 * @see TransitionSprite
 	 */
-	public static final Event<Identifier, TransitionSprite> TRANSITION_SPRITE = MModdingLibrary.getEventManager().create(TransitionSprite.class, listeners -> (level, player, portal, portalIntensity, defaultColor) -> {
-		for (TransitionSprite listener : listeners) {
-			TransitionSprite.ColoredSprite coloredSprite = listener.changeColoredSprite(level, player, portal, portalIntensity, defaultColor);
-			if (coloredSprite != null) {
-				return coloredSprite;
-			}
-		}
-		return null;
-	});
+	public static final Event<TransitionSprite> TRANSITION_SPRITE = EventFactory.create(TransitionSprite.class, EventFactory.Behavior.FIRST_NON_NULL);
 
 	@FunctionalInterface
 	public interface EnteringSound {

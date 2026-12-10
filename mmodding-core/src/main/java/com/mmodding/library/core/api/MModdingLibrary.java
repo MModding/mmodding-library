@@ -1,21 +1,10 @@
 package com.mmodding.library.core.api;
 
 import com.mmodding.library.core.impl.MModdingInitializer;
-import com.mmodding.library.core.api.management.ElementsManager;
-import dev.yumi.commons.event.Event;
-import dev.yumi.commons.event.EventManager;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.resources.Identifier;
 
 public interface MModdingLibrary {
-
-	/**
-	 * Retrieves the {@link ElementsManager} to create new {@link Event} objects.
-	 * @return the event manager
-	 */
-	static EventManager<Identifier> getEventManager() {
-		return MModdingInitializer.EVENT_MANAGER;
-	}
 
 	/**
 	 * Retrieves the {@link ModContainer} object from an entrypoint class implementation.

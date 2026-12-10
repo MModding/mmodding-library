@@ -6,9 +6,9 @@ plugins {
 	id("com.mmodding.library.project-meta")
 }
 
-group = project.properties["maven_group"] as String
+group = project.property("maven_group") as String
 
-val supportedIntegrations = (project.properties["allowed_integrations"] as String).split(",")
+val supportedIntegrations = (project.property("allowed_integrations") as String).split(",")
 
 mmodding {
 	modules {
@@ -37,12 +37,6 @@ mmodding {
 			}
 		}
 	}
-}
-
-dependencies {
-	api(include(libs.yumi.commons.core.get())!!)
-	api(include(libs.yumi.commons.collections.get())!!)
-	api(include(libs.yumi.commons.event.get())!!)
 }
 
 // Javadocs (we're basically doing the same as FAPI here)
@@ -132,7 +126,7 @@ fun extractSupportedVersions() : List<String> {
 // Configures the mod publication
 publishMods {
 	if (providers.environmentVariable("CHANGELOG").isPresent) {
-		displayName = "${properties["mod_name"]} ${project.version}"
+		displayName = "${property("mod_name")} ${project.version}"
 		changelog.set(providers.environmentVariable("CHANGELOG").get())
 
 		val title = providers.environmentVariable("TITLE").get()
@@ -152,7 +146,7 @@ publishMods {
 		modLoaders.add("quilt")
 
 		modrinth {
-			projectId = project.properties["modrinth_project"] as String
+			projectId = project.property("modrinth_project") as String
 			accessToken = providers.environmentVariable("MODRINTH_TOKEN").get()
 
 			minecraftVersions = extractSupportedVersions()
@@ -163,7 +157,7 @@ publishMods {
 		}
 
 		curseforge {
-			projectId = project.properties["curseforge_project"] as String
+			projectId = project.property("curseforge_project") as String
 			accessToken = providers.environmentVariable("CURSEFORGE_TOKEN").get()
 
 			javaVersions.add(JavaVersion.entries.first { v -> v.name == "VERSION_" + catalogedVersion("java") })

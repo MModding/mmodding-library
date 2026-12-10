@@ -1,9 +1,8 @@
 package com.mmodding.library.block.api.event;
 
-import com.mmodding.library.core.api.MModdingLibrary;
-import dev.yumi.commons.event.Event;
+import net.fabricmc.fabric.api.event.Event;
+import net.fabricmc.fabric.api.event.EventFactory;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -17,7 +16,7 @@ public class LevelBlockEvents {
 	/**
 	 * @see DirtyChange
 	 */
-	public static final Event<Identifier, DirtyChange> DIRTY_CHANGE = MModdingLibrary.getEventManager().create(DirtyChange.class);
+	public static final Event<DirtyChange> DIRTY_CHANGE = EventFactory.create(DirtyChange.class);
 
 	@FunctionalInterface
 	public interface DirtyChange {

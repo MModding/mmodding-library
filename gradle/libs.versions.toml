@@ -8,8 +8,6 @@ java = "25"
 minecraft = "26.4"
 fabric_loader = "0.20.1"
 
-yumi_commons = "2.0.0"
-
 fabric_api = "0.169.3+26.4"
 
 # Mod Integrations
@@ -23,12 +21,6 @@ mmodding_gradle = { module = "com.mmodding:mmodding-gradle", version.ref = "mmod
 
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
 fabric_loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric_loader" }
-
-# Yumi Commons
-yumi_commons = { module = "dev.yumi.commons:yumi-commons", version.ref = "yumi_commons" }
-yumi_commons_core = { module = "dev.yumi.commons:yumi-commons-core", version.ref = "yumi_commons" }
-yumi_commons_collections = { module = "dev.yumi.commons:yumi-commons-collections", version.ref = "yumi_commons" }
-yumi_commons_event = { module = "dev.yumi.commons:yumi-commons-event", version.ref = "yumi_commons" }
 
 fabric_api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric_api" }
 

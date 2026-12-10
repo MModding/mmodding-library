@@ -5,7 +5,7 @@ plugins {
     id("com.mmodding.library.project-meta")
 }
 
-group = "${project.properties["maven_group"] as String}.mmodding-library"
+group = "${project.property("maven_group") as String}.mmodding-library"
 
 afterEvaluate {
     // Disable the gen sources task on library modules
