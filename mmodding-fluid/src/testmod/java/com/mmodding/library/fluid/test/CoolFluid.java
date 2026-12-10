@@ -3,6 +3,7 @@ package com.mmodding.library.fluid.test;
 import com.mmodding.library.fluid.api.UnitedFlowableFluid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.*;
@@ -16,18 +17,8 @@ public class CoolFluid extends UnitedFlowableFluid {
 
 	public static final IntegerProperty STAGES = IntegerProperty.create("stage", 0, 16);
 
-	public CoolFluid(IntegerProperty levels, boolean still) {
-		super(levels, still);
-	}
-
-	@Override
-	public Fluid getFlowing() {
-		return FluidTests.FLOWING_COOL_FLUID;
-	}
-
-	@Override
-	public Fluid getSource() {
-		return FluidTests.COOL_FLUID;
+	public CoolFluid(IntegerProperty levels, boolean source, Fluid.Properties properties) {
+		super(levels, source, properties);
 	}
 
 	@Override
@@ -51,13 +42,12 @@ public class CoolFluid extends UnitedFlowableFluid {
 	}
 
 	@Override
-	public Item getBucket() {
+	public ResourceKey<Item> getBucket() {
 		return null;
 	}
 
-
 	@Override
-	protected boolean canBeReplacedWith(FluidState fluidState, BlockGetter blockGetter, BlockPos blockPos, Fluid fluid, Direction direction) {
+	protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other, Direction direction) {
 		return false;
 	}
 

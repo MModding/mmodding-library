@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.minecraft.core.Registry;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -34,6 +35,7 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.function.Function;
@@ -90,8 +92,8 @@ public class WoodSetImpl implements WoodSet {
 		BlockEntityTypes.SHELF.addValidBlock(this.shelf);
 		this.boatEntityType = this.registerEntityType("_boat", EntityType.Builder.of(boatFactory.make(this::getBoatItem), MobCategory.MISC).noLootTable().sized(1.375f, 0.5625f).eyeHeight(0.5625f).clientTrackingRange(10));
 		this.chestBoatEntityType = this.registerEntityType("_chest_boat", EntityType.Builder.of(chestBoatFactory.make(this::getChestBoatItem), MobCategory.MISC).noLootTable().sized(1.375f, 0.5625f).eyeHeight(0.5625f).clientTrackingRange(10));
-		this.boatItem = this.registerItem("_boat", properties -> new BoatItem(this.boatEntityType, properties), new Item.Properties().stacksTo(1));
-		this.chestBoatItem = this.registerItem("_chest_boat", properties -> new BoatItem(this.chestBoatEntityType, properties), new Item.Properties().stacksTo(1));
+		this.boatItem = this.registerItem("_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(this.boatEntityType).dispensed(DispenseBehaviorIds.BOAT));
+		this.chestBoatItem = this.registerItem("_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(this.chestBoatEntityType).dispensed(DispenseBehaviorIds.BOAT));
 		this.settings = settings;
 	}
 
