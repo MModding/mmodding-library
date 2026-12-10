@@ -43,8 +43,6 @@ public class ServerSublevel<T> extends ServerLevel {
 			new DerivedLevelData(server.getWorldData(), (ServerLevelData) Objects.requireNonNull(server.getLevel(ServerSublevel.OVERWORLD)).getLevelData()),
 			SublevelKey.of(type.dimension()),
 			parent.registryAccess().lookupOrThrow(Registries.LEVEL_STEM).getValueOrThrow(type.stem()),
-			parent.isDebug(),
-			parent.getBiomeManager().biomeZoomSeed,
 			Collections.emptyList(),
 			true
 		);
