@@ -24,13 +24,13 @@ public class LeavesBlockMixin {
 		return ((Object) this) instanceof AdvancedLeavesBlock ? instance : original.call(instance, property, comparable);
 	}
 
-	@WrapOperation(method = "getOptionalDistanceAt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getValue(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;"))
-	private static <T extends Comparable<T>> T preventWrongProperties(BlockState instance, Property<T> property, Operation<T> original) {
+	@WrapOperation(method = "getOptionalDistanceAt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getValueOrElse(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Comparable;"))
+	private static <T extends Comparable<T>> T preventWrongProperties(BlockState instance, Property<T> property, T comparable, Operation<T> original) {
 		if (instance.getBlock() instanceof AdvancedLeavesBlock leaves) {
-			return original.call(instance, leaves.getDistanceProperty());
+			return original.call(instance, leaves.getDistanceProperty(), comparable);
 		}
 		else {
-			return original.call(instance, property);
+			return original.call(instance, property, comparable);
 		}
 	}
 }
