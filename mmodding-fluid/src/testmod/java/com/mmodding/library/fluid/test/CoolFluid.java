@@ -1,6 +1,6 @@
 package com.mmodding.library.fluid.test;
 
-import com.mmodding.library.fluid.api.UnitedFlowableFluid;
+import com.mmodding.library.fluid.api.ControlledLevelsFlowingFluid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
@@ -13,12 +13,12 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.NotNull;
 
-public class CoolFluid extends UnitedFlowableFluid {
+public class CoolFluid extends ControlledLevelsFlowingFluid {
 
 	public static final IntegerProperty STAGES = IntegerProperty.create("stage", 0, 16);
 
-	public CoolFluid(IntegerProperty levels, boolean source, Fluid.Properties properties) {
-		super(levels, source, properties);
+	public CoolFluid(IntegerProperty levels, Fluid.Properties properties) {
+		super(levels, properties);
 	}
 
 	@Override

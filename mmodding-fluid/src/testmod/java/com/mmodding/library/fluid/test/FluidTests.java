@@ -6,8 +6,7 @@ import net.minecraft.world.level.material.Fluid;
 
 public class FluidTests {
 
-	public static final FlowingFluid COOL_FLUID = new CoolFluid(CoolFluid.STAGES, true, Fluid.Properties.of());
-	public static final FlowingFluid FLOWING_COOL_FLUID = new CoolFluid(CoolFluid.STAGES, false, Fluid.Properties.of());
+	public static final FlowingFluid COOL_FLUID = new CoolFluid(CoolFluid.STAGES, Fluid.Properties.of());
 
 	public FluidTests(AdvancedContainer mod) {}
 }
