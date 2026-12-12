@@ -7,6 +7,7 @@ import com.mmodding.library.datagen.api.management.handler.DataProcessHandler;
 import com.mmodding.library.datagen.api.management.handler.FinalDataHandler;
 import com.mmodding.library.java.api.container.Pair;
 import com.mmodding.library.java.api.list.BiList;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.resources.ResourceKey;
@@ -20,6 +21,7 @@ import java.util.function.Predicate;
 public class RegistryDataManagerImpl implements DataManager {
 
 	private final BiList<ResourceKey<? extends Registry<Object>>, ResourceProvider<Object>> resourceProviders = BiList.create();
+	private final BiList<ResourceKey<? extends Registry<Object>>, ResourceProvider<Object>> reloadableResourceProviders = BiList.create();
 
 	public void provideBootstraps(AdvancedContainer mod, RegistrySetBuilder registries) {
 		for (Pair<ResourceKey<? extends Registry<Object>>, ResourceProvider<Object>> entry : this.resourceProviders) {
@@ -29,10 +31,23 @@ public class RegistryDataManagerImpl implements DataManager {
 		}
 	}
 
+	public void provideReloadableBootstraps(AdvancedContainer mod, RegistrySetBuilder registries) {
+		for (Pair<ResourceKey<? extends Registry<Object>>, ResourceProvider<Object>> entry : this.reloadableResourceProviders) {
+			ResourceKey<? extends Registry<Object>> registry = entry.first();
+			ResourceProvider<Object> provider = entry.second();
+			registries.add(registry, context -> provider.configure(mod, context));
+		}
+	}
+
 	@Override
 	@SuppressWarnings("unchecked")
 	public <T> DataManager resource(ResourceKey<? extends Registry<T>> registry, ResourceProvider<T> provider) {
-		this.resourceProviders.add((ResourceKey<? extends Registry<Object>>) registry, (ResourceProvider<Object>) provider);
+		if (DynamicRegistries.getReloadableRegistries().stream().anyMatch(data -> data.key() == registry)) {
+			this.reloadableResourceProviders.add((ResourceKey<? extends Registry<Object>>) registry, (ResourceProvider<Object>) provider);
+		}
+		else {
+			this.resourceProviders.add((ResourceKey<? extends Registry<Object>>) registry, (ResourceProvider<Object>) provider);
+		}
 		return this;
 	}
 

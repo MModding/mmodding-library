@@ -26,6 +26,15 @@ public interface ExtendedDataGeneratorEntrypoint extends DataGeneratorEntrypoint
 	}
 
 	@Override
+	@ApiStatus.Internal
+	default void buildReloadableRegistry(RegistrySetBuilder registryBuilder) {
+		RegistryDataManagerImpl manager = new RegistryDataManagerImpl();
+		this.setupManager(manager);
+		AdvancedContainer mod = AdvancedContainer.of(MModdingLibrary.getModContainer(this.getClass()));
+		manager.provideReloadableBootstraps(mod, registryBuilder);
+	}
+
+	@Override
 	default void onInitializeDataGenerator(FabricDataGenerator generator) {
 		TaskDataManagerImpl manager = new TaskDataManagerImpl();
 		this.setupManager(manager);
